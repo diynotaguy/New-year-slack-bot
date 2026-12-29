@@ -19,3 +19,27 @@ const app = new App({
 
     app.logger.info('Your slack bot is running!');
 })();
+
+
+
+app.message(':clinking_glasses:', async ({ message, say }) => {
+  // Handle only newly posted messages here
+  if (
+    message.subtype === undefined ||
+    message.subtype === 'bot_message' ||
+    message.subtype === 'file_share' ||
+    message.subtype === 'thread_broadcast'
+  ) {
+    await say(`Cheers, <@${message.user}> :clinking_glasses: Happy New Year!!`);
+  }
+})
+app.message(':champagne:', async ({ message, say }) => {
+  if (
+    message.subtype === undefined ||
+    message.subtype === 'bot_message' ||
+    message.subtype === 'file_share' ||
+    message.subtype === 'thread_broadcast'
+  ) {
+    await say(`Cheers, <@${message.user}> :clinking_glasses: Happy New Year!!`);
+  }
+});
