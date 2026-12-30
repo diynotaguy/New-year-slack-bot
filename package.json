@@ -3,12 +3,12 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
- 
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
     "@slack/bolt": "^5.2.1",
+    "@vercel/slack-bolt": "^2.0.1",
     "dotenv": "^18.0.10"
   },
   "scripts": {

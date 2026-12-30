@@ -1,24 +1,30 @@
 import { App } from "@slack/bolt";
 import {config} from "dotenv";
+import { VercelReceiver } from "@vercel/slack-bolt";
+
 
 config();
+
+const receiver = new VercelReceiver();
 
 const app = new App({
 	token: process.env.SLACK_BOT_TOKEN!,
 	signingSecret: process.env.SLACK_SIGNING_SECRET!,
+    receiver,
+    deferInitialization: true,
 });
 
-(async () => {
+// (async () => {
     app.event('member_joined_channel', async ({event, say}) => {
         if (event.channel === process.env.CHANNEL_ID) {
             await say (`Heyy there welcome <@${event.user}>! Here for the New Year's cheer?`)
         }
     })
 
-    await app.start(process.env.PORT || 3000);
+//     await app.start(process.env.PORT || 3000);
 
-    app.logger.info('Your slack bot is running!');
-})();
+//     app.logger.info('Your slack bot is running!');
+// })();
 
 
 
@@ -63,3 +69,5 @@ app.command('/nye2027countdown', async ({ command, ack, respond }) => {
   await respond(`There are ${days} days, ${hours} hours, ${mins} mins, and ${secs} seconds until it 2027`);
 });
 
+
+export default {fetch: receiver.fetch};
