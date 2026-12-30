@@ -43,3 +43,24 @@ app.message(':champagne:', async ({ message, say }) => {
     await say(`Cheers, <@${message.user}> :clinking_glasses: Happy New Year!!`);
   }
 });
+
+
+app.command('/nye2027countdown', async ({ command, ack, respond }) => {
+  await ack();
+
+  await respond(`Testing`)
+});
+
+//   const end = Date.parse("2027-01-01T00:00:00Z");
+//   const now = Date.now();
+//   let ms = end - now;
+
+//   const days = Math.floor( (ms/1000)/(3600*24) );
+//   ms = (ms/1000) % (3600*24);
+//   const hours = Math.floor( (ms/1000)/3600 );
+//   ms = (ms/1000) % 3600;
+//   const mins = Math.floor( (ms/1000)/60 );
+//   ms = (ms/1000) % 60;
+//   const secs = Math.round(ms/1000)
+
+//   await respond(`There are ${days} days, ${hours} hours, ${mins} mins, and ${secs} seconds until it 2027`);
